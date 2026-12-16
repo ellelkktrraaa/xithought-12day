@@ -1,0 +1,6 @@
+.edge-*/
+_browser_*
+_shot-*.png
+__pycache__/
+*.pyc
+*.log

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f4efe6">
+  <meta name="description" content="习近平新时代中国特色社会主义思想概论 12天冲刺：间隔重复知识卡、即时反馈选择/填空、真题模考与双向索引。">
+  <title>习思想 · 12天冲刺</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" data-nav="home" aria-label="回到首页">
+      <span class="brand-mark">习</span>
+      <span>
+        <span class="brand-title">习思想 · 12天冲刺</span>
+        <span class="brand-sub">记忆曲线 · 题卡联动</span>
+      </span>
+    </button>
+    <nav class="top-nav" aria-label="主导航">
+      <button class="nav-btn" data-nav="home">今日</button>
+      <button class="nav-btn" data-nav="cards">记忆卡片</button>
+      <button class="nav-btn" data-nav="quiz">题库</button>
+      <button class="nav-btn" data-nav="exams">模考</button>
+      <button class="nav-btn" data-nav="plan">计划</button>
+    </nav>
+    <div class="top-right">
+      <span class="top-pill hide-mobile" id="topDay">第1天</span>
+      <span class="top-pill hide-mobile">🔥 <b id="topStreak">0</b>天</span>
+      <button class="top-pill clickable" data-nav="quiz" data-tab="wrong" aria-label="打开错题本">错题 <b id="topWrong">0</b></button>
+    </div>
+  </header>
+
+  <main id="view" aria-live="polite"></main>
+
+  <nav class="bottom-nav" aria-label="底部导航">
+    <button class="bottom-btn" data-nav="home"><span class="b-icon">◉</span>今日</button>
+    <button class="bottom-btn" data-nav="cards"><span class="b-icon">▤</span>卡片</button>
+    <button class="bottom-btn" data-nav="quiz"><span class="b-icon">✎</span>题库</button>
+    <button class="bottom-btn" data-nav="exams"><span class="b-icon">◫</span>模考</button>
+    <button class="bottom-btn" data-nav="plan"><span class="b-icon">◷</span>计划</button>
+  </nav>
+
+  <div id="modalRoot"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>window.CARDS = []; window.QUESTIONS = [];</script>
+  <script src="data/cards-1.js"></script>
+  <script src="data/cards-2.js"></script>
+  <script src="data/cards-3.js"></script>
+  <script src="data/questions-real.js"></script>
+  <script src="data/questions-extra.js"></script>
+  <script src="data/plan.js"></script>
+  <script src="data/exams.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
