@@ -6,50 +6,54 @@
 
 ![首页](docs/screenshot.png)
 
-## 在线使用
+## 访问方式：私有仓库，本地使用
 
-<https://ellelkktrraaa.github.io/xithought-12day/>
-
-如果刚部署完，GitHub Pages 可能需要 1—2 分钟构建；刷新页面即可。
-
-## 在 Ubuntu 上使用
+本仓库是**私有仓库**，没有启用 GitHub Pages，页面不会公开到互联网。应用不依赖后端，学习进度只保存在你自己的浏览器里。
 
 ### 方式一：直接打开单文件（离线）
 
+把 `index.html` 复制到 Ubuntu 任意目录，然后打开：
+
 ```bash
-git clone https://github.com/ellelkktrraaa/xithought-12day.git
-cd xithought-12day
 xdg-open index.html
 ```
 
 也可以用 Firefox / Chrome 直接打开 `index.html`。应用是单文件，首次打开后即使断网也能继续用。
 
-### 方式二：本地 HTTP 服务（推荐）
+### 方式二：从私有仓库克隆后运行（推荐）
 
-有些浏览器对 `file://` 下的 `localStorage` 限制较严，用本地 HTTP 更稳妥：
+私有仓库首次克隆需要登录 GitHub：
+
+```bash
+gh auth login
+gh repo clone ellelkktrraaa/xithought-12day
+cd xithought-12day
+./serve.sh
+# 浏览器打开 http://127.0.0.1:8000
+```
+
+没有 `gh` 时也可以直接使用 Git，按提示登录 GitHub：
 
 ```bash
 git clone https://github.com/ellelkktrraaa/xithought-12day.git
 cd xithought-12day
 ./serve.sh
-# 浏览器打开 http://localhost:8000
 ```
 
-或者不用脚本：
+有些浏览器对 `file://` 下的 `localStorage` 限制较严，用本地 HTTP 更稳妥。也可以不用脚本：
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-如果想让同一局域网里的手机访问，可这样启动：
+`serve.sh` 默认只监听 `127.0.0.1`，不会把页面暴露给局域网里的其他设备。
 
-```bash
-HOST=0.0.0.0 ./serve.sh
-```
+## 关于进度和隐私
 
-### 方式三：下载离线压缩包
-
-在仓库的 [Releases](https://github.com/ellelkktrraaa/xithought-12day/releases/latest) 页面下载 `xithought-12day-offline.zip`，解压后直接打开 `index.html`。
+- **进度不在 GitHub 上**：卡片熟练度、错题、模考记录只写入当前浏览器的 `localStorage`，不会上传到仓库、Pages 或任何服务器。
+- **别人改不了你的进度**：仓库已设为私有；即使有人拿到 `index.html` 并在自己的浏览器打开，看到的也是全新的本地进度，无法修改你浏览器里的记录。
+- **唯一会改动你进度的情况**：别人直接操作你正在使用的 Ubuntu 账号和浏览器，或你主动清除浏览器站点数据。这不是网络共享造成的。
+- **不会自动同步**：换电脑、换浏览器或清除站点数据后，进度不会自动跟过去；当前按“一个人、一个浏览器”使用设计。
 
 ## 内容
 
